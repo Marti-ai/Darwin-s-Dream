@@ -59,8 +59,59 @@ func _calculer_contour() -> void:
 
 
 func _lire_commandes() -> void:
-	# Redéfinie par ParamecieJoueur (clavier/souris) ou par l'IA
-	pass
+	# Par défaut (cellules IA) : comportement autonome permanent.
+	# ParamecieJoueur redéfinit cette fonction.
+	_commandes_autonomes(get_physics_process_delta_time())
+
+
+# --- Comportement autonome : fuite, chasse, errance ---
+const RAYON_DETECTION_PROIE: float = 350.0
+const RAYON_DETECTION_DANGER: float = 300.0
+
+var cap_errance: float = 0.0
+var delai_changement_cap: float = 0.0
+
+
+func _commandes_autonomes(delta: float) -> void:
+	# 1. Fuite : un prédateur proche passe avant tout
+	var danger: Node2D = _plus_proche_dans_groupe("predateurs", RAYON_DETECTION_DANGER)
+	if danger != null:
+		direction_souhaitee = global_position - danger.global_position
+		intensite_souhaitee = 1.0
+		return
+
+	# 2. Chasse : une proie proche
+	var proie: Node2D = _plus_proche_dans_groupe("proies", RAYON_DETECTION_PROIE)
+	if proie != null:
+		direction_souhaitee = proie.global_position - global_position
+		intensite_souhaitee = 0.8
+		return
+
+	# 3. Errance : cap qui change doucement, demi-tour si on touche une berge
+	delai_changement_cap -= delta
+	if get_slide_collision_count() > 0:
+		var normale: Vector2 = get_slide_collision(0).get_normal()
+		cap_errance = normale.angle() + randf_range(-0.6, 0.6)
+		delai_changement_cap = 2.0
+	elif delai_changement_cap <= 0.0:
+		cap_errance = rotation + randf_range(-1.2, 1.2)
+		delai_changement_cap = randf_range(1.5, 3.5)
+	direction_souhaitee = Vector2.from_angle(cap_errance)
+	intensite_souhaitee = 0.35
+
+
+func _plus_proche_dans_groupe(nom_groupe: String, rayon: float) -> Node2D:
+	var meilleur: Node2D = null
+	var meilleure_distance: float = rayon
+	for noeud in get_tree().get_nodes_in_group(nom_groupe):
+		var cible := noeud as Node2D
+		if cible == null or cible == self:
+			continue
+		var distance: float = global_position.distance_to(cible.global_position)
+		if distance < meilleure_distance:
+			meilleure_distance = distance
+			meilleur = cible
+	return meilleur
 
 
 func _physics_process(delta: float) -> void:
