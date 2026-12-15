@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://ba46e18342s25"]
+
+[ext_resource type="Script" uid="uid://beisojd2gkuvx" path="res://scripts/menus/menu_principal.gd" id="1_6fod2"]
+
+[node name="MenuPrincipal" type="Control" unique_id=212594701]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6fod2")
+
+[node name="Fond" type="ColorRect" parent="." unique_id=452964720]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.023529412, 0.1254902, 0.16862746, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=91390355]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2066167591]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Titre" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1316559367]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Darwin's Dream"
+horizontal_alignment = 1
+
+[node name="SousTitre" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1823991393]
+layout_mode = 2
+text = "Choisis ton mode de pilotage"
+horizontal_alignment = 1
+
+[node name="BoutonSouris" type="Button" parent="CenterContainer/VBoxContainer" unique_id=199230664]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "🖱️Souris🖱️"
+
+[node name="BoutonZQSD" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1254024840]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "⌨️Clavier (ZQSD)⌨️"
+
+[node name="BoutonFleches" type="Button" parent="CenterContainer/VBoxContainer" unique_id=539043247]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "⬆️⬅️⬇️➡️Flèches directionnelles⬆️⬅️⬇️➡️"
+
+[node name="BoutonQuitter" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2874803]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "❌Quitter❌"
+
+[node name="EtiquetteInfo" type="Label" parent="CenterContainer/VBoxContainer" unique_id=959060299]
+layout_mode = 2
+horizontal_alignment = 1

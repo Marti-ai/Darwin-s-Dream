@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b2rdlp8ivwukn"]
+
+[ext_resource type="Script" uid="uid://o2mtyq7qhgk6" path="res://scripts/monde/flaque_eau_douce.gd" id="1_upi65"]
+[ext_resource type="PackedScene" uid="uid://dm5bvam31u20e" path="res://scenes/interface/barre_temps.tscn" id="2_wfu14"]
+[ext_resource type="Script" uid="uid://6j0yltb6j7d6" path="res://scripts/monde/camera_zoom.gd" id="3_bns7u"]
+[ext_resource type="PackedScene" uid="uid://ca22w86c65kx6" path="res://scenes/interface/vignette_microscope.tscn" id="3_iq4qe"]
+[ext_resource type="Script" uid="uid://83dn4rygtnl8" path="res://scripts/monde/particules.gd" id="4_bns7u"]
+[ext_resource type="PackedScene" uid="uid://bukgerb0s5c73" path="res://scenes/organismes/paramecie_joueur.tscn" id="6_3e1gd"]
+
+[node name="FlaqueEauDouce" type="Node2D" unique_id=950907197]
+script = ExtResource("1_upi65")
+
+[node name="BarreTemps" parent="." unique_id=1070086355 instance=ExtResource("2_wfu14")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2056888865]
+zoom = Vector2(0.4, 0.4)
+script = ExtResource("3_bns7u")
+
+[node name="VignetteMicroscope" parent="." unique_id=1631425326 instance=ExtResource("3_iq4qe")]
+
+[node name="Particules" type="Node2D" parent="." unique_id=342670011]
+script = ExtResource("4_bns7u")
+
+[node name="ParamecieJoueur" parent="." unique_id=125251717 instance=ExtResource("6_3e1gd")]

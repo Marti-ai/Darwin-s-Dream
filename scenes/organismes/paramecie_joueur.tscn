@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bukgerb0s5c73"]
+
+[ext_resource type="Script" uid="uid://cf0japkmfjawo" path="res://scripts/organismes/paramecie_joueur.gd" id="1_xmxjw"]
+[ext_resource type="Resource" uid="uid://d0taxhg65xhju" path="res://donnees/especes/paramecie.tres" id="2_mnq1j"]
+[ext_resource type="Script" uid="uid://6j0yltb6j7d6" path="res://scripts/monde/camera_zoom.gd" id="3_egfpg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mel2l"]
+radius = 25.0
+height = 88.0
+
+[node name="ParamecieJoueur" type="CharacterBody2D" unique_id=125251717]
+script = ExtResource("1_xmxjw")
+donnees = ExtResource("2_mnq1j")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1122962659]
+script = ExtResource("3_egfpg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=380343189]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_mel2l")

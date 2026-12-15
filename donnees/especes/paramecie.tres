@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DonneesEspece" format=3 uid="uid://d0taxhg65xhju"]
+
+[ext_resource type="Script" uid="uid://i4pwcbxfqlrp" path="res://scripts/organismes/donnee_espece.gd" id="1_q86q3"]
+
+[resource]
+script = ExtResource("1_q86q3")
+metadata/_custom_type_script = "uid://i4pwcbxfqlrp"

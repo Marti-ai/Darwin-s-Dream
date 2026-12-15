@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dm5bvam31u20e"]
+
+[ext_resource type="Script" uid="uid://bqadrunguupo5" path="res://scripts/interface/barre_temps.gd" id="1_sebub"]
+
+[node name="BarreTemps" type="CanvasLayer" unique_id=1070086355]
+script = ExtResource("1_sebub")

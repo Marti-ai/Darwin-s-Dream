@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ca22w86c65kx6"]
+
+[ext_resource type="Script" uid="uid://ce458h6x8u04y" path="res://scripts/interface/vignette_microscope.gd" id="1_gj6nb"]
+
+[node name="VignetteMicroscope" type="CanvasLayer" unique_id=1631425326]
+script = ExtResource("1_gj6nb")
